@@ -1,0 +1,8 @@
+dist
+node_modules
+target
+web/public
+.work
+.local
+package-lock.json
+test-results

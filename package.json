@@ -1,0 +1,35 @@
+{
+  "name": "gipyu",
+  "version": "0.1.1",
+  "description": "GIPYU Developer Kit for local GGUF chat, browser GPU selection and responsive images",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "pdfjs-dist": "6.5.438",
+    "three": "0.184.0",
+    "sharp": "0.35.6",
+    "tsx": "4.23.16",
+    "vite": "8.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/three": "0.184.1",
+    "@webgpu/types": "0.1.74",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "images": "tsx client/images.ts",
+    "models": "node model-lab/server.mjs",
+    "model:check": "node model-lab/bench.mjs",
+    "model:sample": "node model-lab/sample.mjs",
+    "test:unit": "tsx --test tests/*.test.ts",
+    "check": "tsc --noEmit",
+    "test:models": "node --test model-lab/*.test.mjs",
+    "test": "npm run check && npm run test:unit && npm run test:models",
+    "format:check": "prettier --check web/src client examples model-lab tests package.json tsconfig.json"
+  }
+}
