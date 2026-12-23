@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+
+- Run `npm run model:choice` to compare four example devices with the [Browser Mode selection code](docs/models.md). No GPU or model download required.
+- Get started in eight languages and find fixes for setup, GPU offload, and image export in the [support guide](SUPPORT.md).
+- The original Developer Kit code and written documentation are now available under the [MIT license](LICENSE). See [media and third-party terms](THIRD_PARTY.md#scope-of-the-developer-kit-license).
+
 ## 0.1.1
 
 - Follow the [quick start](README.md#quick-start) in English or [Bahasa Indonesia](docs/quickstart.id.md).

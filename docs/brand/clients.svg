@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="134" height="22" viewBox="0 0 134 22" role="img">
+  <title>clients · Python + TS</title>
+  <rect width="134" height="22" rx="4" fill="#26333c"/>
+  <path d="M50 0h80q4 0 4 4v14q0 4-4 4h-80Z" fill="#45e3df"/>
+  <g font-family="Verdana,Arial,sans-serif" font-size="11" text-anchor="middle">
+    <text x="25.0" y="15" fill="#f3f7fb">clients</text>
+    <text x="92.0" y="15" font-weight="bold" fill="#092125">Python + TS</text>
+  </g>
+</svg>

@@ -9,3 +9,10 @@ Start with a reproducible problem or one small improvement. For security concern
 5. Explain the user-visible result and any untested cases in your pull request. Avoid local paths, raw logs, model weights, private prompts, generated reports and unrelated files.
 
 For ideas, read the [hosted roadmap](https://gipyu.app/roadmap) and describe the task you want to complete. The developer kit has its own release scope.
+
+## Before sending a change
+
+- Read the [community guidelines](CODE_OF_CONDUCT.md) and [license scope](THIRD_PARTY.md#scope-of-the-developer-kit-license).
+- For documentation, check links and run the examples. When a command changes, update each [translated quick start](README.md#quick-start) that uses it.
+- For model selection, include a small device fixture and its expected choice. Do not attach real chat history, saved model files or device identifiers.
+- Prefer the [support guide](SUPPORT.md) for setup problems and the [private reporting process](SECURITY.md) for security issues.
