@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="22" viewBox="0 0 80 22" role="img">
+  <title>code · MIT</title>
+  <rect width="80" height="22" rx="4" fill="#26333c"/>
+  <path d="M44 0h32q4 0 4 4v14q0 4-4 4h-32Z" fill="#45e3df"/>
+  <g font-family="Verdana,Arial,sans-serif" font-size="11" text-anchor="middle">
+    <text x="22.0" y="15" fill="#f3f7fb">code</text>
+    <text x="62.0" y="15" font-weight="bold" fill="#092125">MIT</text>
+  </g>
+</svg>

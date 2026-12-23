@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="98" viewBox="0 0 240 98" role="img">
+ <title>GPU Studio · Try a photo edit</title>
+ <defs>
+  <linearGradient id="body" x2=".9" y2="1"><stop stop-color="#212b31"/><stop offset=".72" stop-color="#0e1419"/><stop offset="1" stop-color="#101b20"/></linearGradient>
+  <radialGradient id="light"><stop stop-color="#4cf6ec" stop-opacity=".32"/><stop offset="1" stop-color="#4cf6ec" stop-opacity="0"/></radialGradient>
+  <linearGradient id="slab" x2="1" y2=".6"><stop stop-color="#73848e"/><stop offset=".3" stop-color="#293842"/><stop offset=".75" stop-color="#0e191f"/><stop offset="1" stop-color="#53616a"/></linearGradient>
+  <linearGradient id="edge"><stop stop-color="#6e7e84"/><stop offset=".49" stop-color="#dae2e4"/><stop offset=".5" stop-color="#526370"/><stop offset="1" stop-color="#9aafb5"/></linearGradient>
+ </defs>
+ <rect x=".75" y=".75" width="238.5" height="96.5" rx="10" fill="url(#body)" stroke="#455259"/>
+ <ellipse cx="185" cy="56" rx="55" ry="39" fill="url(#light)"/>
+ <g font-family="Arial,Helvetica,sans-serif">
+  <text x="16" y="50" font-size="18" font-weight="bold" letter-spacing="-.45" fill="#f4f8fa">GPU Studio</text>
+  <text x="16" y="70" font-size="12" fill="#bfced4">Try a photo edit</text>
+ </g>
+ <path d="M17 28l10-10m-9 0h9v9" stroke="#40ebe6" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+ <rect x="174" y="15" width="44" height="49" rx="5" fill="url(#slab)" stroke="#d2e0e6" stroke-width=".8"/><rect x="166" y="23" width="44" height="49" rx="5" fill="url(#slab)" stroke="#d2e0e6" stroke-width=".8"/><rect x="158" y="31" width="44" height="49" rx="5" fill="url(#slab)" stroke="#d2e0e6" stroke-width=".8"/><path d="M180 55 L197.00 55.00 A17 17 0 0 1 195.76 61.37 Z" fill="#d8e1e6"/><path d="M180 55 L194.72 63.50 A17 17 0 0 1 190.47 68.40 Z" fill="#d8e1e6"/><path d="M180 55 L188.50 69.72 A17 17 0 0 1 182.37 71.83 Z" fill="#78838e"/><path d="M180 55 L180.00 72.00 A17 17 0 0 1 173.63 70.76 Z" fill="#78838e"/><path d="M180 55 L171.50 69.72 A17 17 0 0 1 166.60 65.47 Z" fill="#354451"/><path d="M180 55 L165.28 63.50 A17 17 0 0 1 163.17 57.37 Z" fill="#354451"/><path d="M180 55 L163.00 55.00 A17 17 0 0 1 164.24 48.63 Z" fill="#31f0ec"/><path d="M180 55 L165.28 46.50 A17 17 0 0 1 169.53 41.60 Z" fill="#31f0ec"/><path d="M180 55 L171.50 40.28 A17 17 0 0 1 177.63 38.17 Z" fill="#31f0ec"/><path d="M180 55 L180.00 38.00 A17 17 0 0 1 186.37 39.24 Z" fill="#d8e1e6"/><path d="M180 55 L188.50 40.28 A17 17 0 0 1 193.40 44.53 Z" fill="#78838e"/><path d="M180 55 L194.72 46.50 A17 17 0 0 1 196.83 52.63 Z" fill="#d8e1e6"/><circle cx="180" cy="55" r="8" fill="#101820"/><circle cx="180" cy="55" r="3" fill="#42edef"/>
+</svg>

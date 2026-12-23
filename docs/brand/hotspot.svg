@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="98" viewBox="0 0 240 98" role="img">
+ <title>GPU Hotspot · Pair your phone</title>
+ <defs>
+  <linearGradient id="body" x2=".9" y2="1"><stop stop-color="#212b31"/><stop offset=".72" stop-color="#0e1419"/><stop offset="1" stop-color="#101b20"/></linearGradient>
+  <radialGradient id="light"><stop stop-color="#4cf6ec" stop-opacity=".32"/><stop offset="1" stop-color="#4cf6ec" stop-opacity="0"/></radialGradient>
+  <linearGradient id="slab" x2="1" y2=".6"><stop stop-color="#73848e"/><stop offset=".3" stop-color="#293842"/><stop offset=".75" stop-color="#0e191f"/><stop offset="1" stop-color="#53616a"/></linearGradient>
+  <linearGradient id="edge"><stop stop-color="#6e7e84"/><stop offset=".49" stop-color="#dae2e4"/><stop offset=".5" stop-color="#526370"/><stop offset="1" stop-color="#9aafb5"/></linearGradient>
+ </defs>
+ <rect x=".75" y=".75" width="238.5" height="96.5" rx="10" fill="url(#body)" stroke="#455259"/>
+ <ellipse cx="185" cy="56" rx="55" ry="39" fill="url(#light)"/>
+ <g font-family="Arial,Helvetica,sans-serif">
+  <text x="16" y="50" font-size="18" font-weight="bold" letter-spacing="-.45" fill="#f4f8fa">GPU Hotspot</text>
+  <text x="16" y="70" font-size="12" fill="#bfced4">Pair your phone</text>
+ </g>
+ <path d="M17 28l10-10m-9 0h9v9" stroke="#40ebe6" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+ <rect x="149" y="23" width="65" height="43" rx="5" stroke="#bccbd1" fill="url(#slab)"/>
+ <rect x="152" y="26" width="59" height="36" rx="3" fill="#0c141b"/>
+ <path d="M171 66h18l1 7h-20Z M164 74h31v2h-31Z" fill="url(#edge)"/>
+ <rect x="196" y="40" width="25" height="44" rx="5" fill="url(#slab)" stroke="#dae5ec"/>
+ <path d="M205 44h7M205 80h7" stroke="#e0ebee" stroke-linecap="round"/>
+ <path d="M165 40q13-11 26 0M169 44q9-8 18 0M173 48q5-5 10 0" fill="none" stroke="#4de8e2" stroke-width="1.6" stroke-linecap="round"/>
+ <circle cx="178" cy="52" r="2" fill="#43e7df"/><path d="M203 62l4 4 7-9" stroke="#43e7df" stroke-width="2" stroke-linejoin="round" fill="none"/>
+</svg>

@@ -25,3 +25,9 @@ GIPYU serves Latin WOFF2 files locally. Each family includes its own copy of the
 ## Project media
 
 The chip sample is a 1920 × 1080 crop of a custom Blender render. The GPU visualization and metal logo are GIPYU brand assets. The README demonstration uses project renders and edited screen captures. Its portrait example was generated for GIPYU with ImageGen. Third-party works remain subject to their respective licenses.
+
+## Scope of the Developer Kit license
+
+The [MIT license](LICENSE) applies to original GIPYU source code, examples, tests and written documentation in this kit. It does not grant trademark rights or cover the GIPYU name, logos, artwork, product renders, sample imagery or demo footage. Project media includes the files under `docs/brand/`, `web/public/identity/`, `web/public/hardware/`, `web/public/examples/` and the GPU illustration in `model-lab/public/`. These materials remain with their respective rights holders. Replace GIPYU branding and artwork in independently branded distributions unless you have permission to use them.
+
+Third-party libraries, fonts and separately obtained model files retain their own terms. The hosted GIPYU service is separate from the Developer Kit.

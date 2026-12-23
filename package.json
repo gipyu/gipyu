@@ -1,6 +1,7 @@
 {
   "name": "gipyu",
-  "version": "0.1.1",
+  "version": "0.1.2",
+  "license": "MIT",
   "description": "GIPYU Developer Kit for local GGUF chat, browser GPU selection and responsive images",
   "private": true,
   "type": "module",
@@ -24,6 +25,7 @@
   "scripts": {
     "images": "tsx client/images.ts",
     "models": "node model-lab/server.mjs",
+    "model:choice": "tsx examples/model-choice.ts",
     "model:check": "node model-lab/bench.mjs",
     "model:sample": "node model-lab/sample.mjs",
     "test:unit": "tsx --test tests/*.test.ts",

@@ -11,7 +11,7 @@ npm test
 | Command | What it checks |
 | --- | --- |
 | `npm run check` | Strict TypeScript checks for the modules, examples and tests |
-| `npm run test:unit` | GPU recommendations and fallback, document budgets, dimensions and actual Sharp exports |
+| `npm run test:unit` | GPU recommendations and fallback, document budgets, dimensions, guide links, model choices, badge metadata and actual Sharp exports |
 | `npm run test:models` | The HTTP companion, browser assets, chat fixtures, SSE framing, cancellation, assertions and both clients |
 
 The [server smoke test](../model-lab/server.test.mjs) uses a tiny file containing only a GGUF header. This exercises discovery and assembles the 3D bundle without requesting inference. Separate tests use a local mock to verify streaming and non-streaming replies.
