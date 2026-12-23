@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>GIPYU · Model Lab · Pro Mode</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/lab.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="shell top">
+        <a id="home" href="https://gipyu.app/" aria-label="GIPYU home"
+          ><img class="logo" src="/brand.svg" alt="GIPYU"
+        /></a>
+        <nav aria-label="Lab pages">
+          <a href="#playground">Playground</a><a href="#checks">Checks</a><a href="#api">Local API</a>
+        </nav>
+        <div class="local">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="5" y="10" width="14" height="11" rx="2" />
+            <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" />
+          </svg>
+          <span id="local-label">Local only</span>
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="intro">
+        <div>
+          <div class="pro-title">
+            <h1>Model <em>Lab</em><span>.</span></h1>
+            <span>Pro Mode</span>
+          </div>
+          <p id="subtitle">Run a language model on your GPU.</p>
+        </div>
+        <div class="pro-actions">
+          <a id="browser-mode" href="https://gipyu.app/lab" target="_blank" rel="noopener noreferrer"
+            >Browser Mode <span aria-hidden="true">↗</span></a
+          >
+          <button class="basic" id="custom">Use your own model <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <div id="error" role="alert" hidden></div>
+      <div class="work">
+        <div>
+          <section id="playground">
+            <div class="preset-line">
+              <label for="prompt">Prompt</label>
+              <div class="switch" id="presets">
+                <button data-id="code">Code</button><button data-id="extract">Extract JSON</button
+                ><button data-id="brief">Summarize</button>
+              </div>
+            </div>
+            <div class="editor">
+              <textarea
+                id="prompt"
+                rows="4"
+                spellcheck="false"
+                maxlength="12000"
+                placeholder="What should the model do?"
+              ></textarea>
+              <div class="action">
+                <label class="toggle"><input type="checkbox" id="json" /> JSON output</label>
+                <button class="primary" id="run" disabled>
+                  Run prompt <span aria-hidden="true">↵</span>
+                </button>
+              </div>
+            </div>
+            <details id="sys">
+              <summary>System instructions <small>Optional</small></summary>
+              <textarea
+                id="system"
+                rows="2"
+                maxlength="4000"
+                aria-label="System instructions"
+                placeholder="Set the role, language or response style."
+              ></textarea>
+            </details>
+            <div class="result-head">
+              <h2>Response</h2>
+              <button class="light" id="copy" disabled>Copy output</button>
+            </div>
+            <div class="response">
+              <div class="waiting" id="waiting">Run a prompt to see the response here.</div>
+              <pre id="answer" tabindex="0" hidden></pre>
+              <div id="metrics" aria-live="polite"></div>
+            </div>
+            <div class="footline">
+              <span id="run-status" role="status">One request at a time</span
+              ><a id="handoff" href="#api">Use this prompt in code →</a>
+            </div>
+          </section>
+
+          <section id="checks" hidden>
+            <div class="preset-line">
+              <label for="cases">Prompt checks</label>
+              <div class="switch">
+                <button id="samples">Use examples</button><button id="openfile">Open JSONL</button
+                ><input id="input-file" type="file" accept=".jsonl,.txt" hidden />
+              </div>
+            </div>
+            <div class="editor">
+              <textarea
+                id="cases"
+                spellcheck="false"
+                rows="10"
+                maxlength="64000"
+                aria-describedby="explain"
+              ></textarea>
+              <div class="action">
+                <span id="count">Up to 12 cases</span
+                ><button class="primary" id="test" disabled>Run checks</button>
+              </div>
+            </div>
+            <p class="hint" id="explain">
+              One JSON object per line. Pair a prompt with <code>exact</code>, <code>contains</code> or
+              <code>json</code>. Each case starts fresh at temperature 0 and uses the system instructions
+              and token limit from Playground. JSON checks compare the entire object.
+            </p>
+            <div class="result-head">
+              <h2 id="summary">Results</h2>
+              <button class="light" id="save" disabled>Download JSON</button>
+            </div>
+            <div id="results" role="status">No checks run yet.</div>
+            <details id="reuse">
+              <summary>Run these checks from a terminal</summary>
+              <p class="hint">
+                Save a completed report in the project folder. Replay it against the local model to spot
+                regressions. Reports contain the prompts and answers.
+              </p>
+              <pre id="compare-command" class="code" tabindex="0"></pre>
+              <button id="copy-checks" class="light" type="button">Copy command</button>
+            </details>
+          </section>
+
+          <section id="api" hidden aria-labelledby="api-title">
+            <div class="preset-line">
+              <h2 id="api-title">Local API</h2>
+              <div class="switch" id="routes" role="group" aria-label="API endpoint">
+                <button data-id="chat">Chat completion</button>
+                <button data-id="models">List models</button>
+              </div>
+            </div>
+            <div class="editor">
+              <div class="api-route">
+                <code id="method">POST</code>
+                <code><span id="url"></span><strong id="resource">/chat/completions</strong></code>
+                <button class="light" id="copy-url">Copy base URL</button>
+              </div>
+              <div id="api-body">
+                <div class="row api-label">
+                  <label for="request">Request JSON</label>
+                  <button class="light" id="reset-body">Use Playground prompt</button>
+                </div>
+                <textarea
+                  id="request"
+                  rows="13"
+                  spellcheck="false"
+                  autocapitalize="off"
+                  autocomplete="off"
+                  aria-describedby="api-note"
+                  disabled
+                ></textarea>
+              </div>
+              <p id="get-note" class="hint" hidden>
+                Check the model ID without loading weights onto the GPU.
+              </p>
+              <div class="action">
+                <label id="stream-label" class="toggle"
+                  ><input id="api-stream" type="checkbox" /> Stream events</label
+                >
+                <span id="api-note" class="small" role="status"></span>
+                <button id="send" class="primary" disabled>Send request</button>
+              </div>
+            </div>
+            <div class="result-head">
+              <h2>Response</h2>
+              <span id="http-status" role="status"></span>
+              <button class="light" id="copy-response" disabled>Copy response</button>
+            </div>
+            <div class="response">
+              <p class="waiting" id="api-wait">Send a request to inspect the local response.</p>
+              <pre id="http-response" tabindex="0" aria-label="API response" hidden></pre>
+            </div>
+            <div class="result-head">
+              <h2>Run in code</h2>
+              <button class="light" id="copy-code" disabled>Copy code</button>
+            </div>
+            <div class="preset-line">
+              <div class="switch" id="languages" role="group" aria-label="Code example">
+                <button data-id="curl">cURL</button><button data-id="python">Python</button>
+                <button data-id="typescript">TypeScript</button
+                ><button data-id="javascript">JavaScript</button>
+              </div>
+            </div>
+            <pre class="code" id="example" tabindex="0"></pre>
+            <p class="hint" id="code-hint"></p>
+          </section>
+        </div>
+        <aside>
+          <div class="machine">
+            <div class="row" id="job-caption" hidden>
+              <span class="badge" id="job-phase" role="status"></span
+              ><span class="small" id="job-engine"></span>
+            </div>
+            <div class="row" id="chat-caption">
+              <span class="badge" id="phase" role="status">Connecting</span
+              ><span class="small">Chat model · llama.cpp</span>
+            </div>
+            <div id="card-slot">
+              <div id="card-view">
+                <img alt="" src="/gpu.avif" width="1101" height="597" class="hardware" />
+                <canvas aria-hidden="true"></canvas>
+                <button class="light" id="cutaway" type="button" hidden aria-pressed="false">
+                  See layers
+                </button>
+              </div>
+              <button
+                id="enlarge-gpu"
+                type="button"
+                aria-label="Enlarge GPU"
+                title="Enlarge GPU"
+                aria-haspopup="dialog"
+                aria-controls="gpu-inspector"
+                hidden
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" />
+                </svg>
+              </button>
+            </div>
+            <div id="job-info" hidden>
+              <div class="model" id="job-name"></div>
+              <div class="small" id="job-size"></div>
+              <p class="description" id="job-hint"></p>
+              <p id="job-measure" class="small"></p>
+            </div>
+            <div id="chat-info">
+              <div class="model" id="name"></div>
+              <div id="size" class="small"></div>
+              <div class="row"><span id="gpu">GPU not loaded</span><span id="layers"></span></div>
+              <div id="cells" aria-hidden="true"></div>
+              <div class="description" id="info">The first run loads the model.</div>
+              <button id="load" disabled class="basic full">Load model</button>
+            </div>
+          </div>
+          <div id="api-help" hidden>
+            <h2>Request guide</h2>
+            <p id="get-guide" hidden>
+              Read the identifier from <code>data[0].id</code>. Supply that value in
+              <code>model</code> when sending a chat request.
+            </p>
+            <div id="chat-guide">
+              <p>
+                Send up to 64 KiB of JSON with at least one <code>user</code> message. Use ⌘ or Ctrl +
+                Enter to send.
+              </p>
+              <dl>
+                <dt>max_tokens</dt>
+                <dd>1–1,024</dd>
+                <dt>temperature</dt>
+                <dd>0–2</dd>
+                <dt>top_p</dt>
+                <dd>0–1</dd>
+                <dt>stream</dt>
+                <dd>true or false</dd>
+              </dl>
+            </div>
+            <p>
+              One generation at a time. Other programs on this computer can use this API without a key.
+              Keep the service on loopback.
+            </p>
+          </div>
+          <div id="settings">
+            <div class="slider">
+              <label for="temp">Temperature</label><output id="temp-label" for="temp">0</output>
+            </div>
+            <input id="temp" type="range" min="0" max="2" step="0.1" value="0" />
+            <div class="slider">
+              <label for="tokens">Max output tokens</label
+              ><output id="tokens-label" for="tokens">512</output>
+            </div>
+            <input id="tokens" type="range" min="32" max="1024" step="32" value="512" />
+          </div>
+        </aside>
+      </div>
+      <footer>
+        <span>GIPYU · Pro Mode</span
+        ><span>Generated answers can be wrong. Review code before using it.</span>
+      </footer>
+    </main>
+    <dialog id="gpu-inspector" aria-labelledby="gpu-title" aria-describedby="gpu-caption">
+      <div class="inspect-head">
+        <img src="/brand.svg" alt="GIPYU" width="104" />
+        <span id="gpu-title">GPU anatomy</span>
+        <span id="rotate-tip">Drag to rotate</span>
+        <button type="button" id="reset-view" disabled>Reset view</button>
+        <button type="button" id="close-gpu" autofocus aria-label="Close GPU view">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <div
+        id="gpu-stage"
+        tabindex="0"
+        role="group"
+        aria-label="GPU model. Drag or use arrow keys to rotate. Press Home to reset."
+        aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home"
+      ></div>
+      <div class="inspect-foot">
+        <p id="gpu-caption" role="status"></p>
+        <div id="gpu-controls" role="group" aria-label="Inspect GPU components">
+          <button
+            type="button"
+            data-part="The backplate protects the rear of the circuit board and keeps it rigid."
+          >
+            Backplate
+          </button>
+          <button
+            type="button"
+            data-part="The GPU processes the model while nearby memory holds its weights."
+          >
+            Circuit board
+          </button>
+          <button
+            type="button"
+            data-part="Thin metal fins spread heat over a larger surface so air can carry it away."
+          >
+            Heatsink
+          </button>
+          <button
+            type="button"
+            data-part="Two counter-rotating fans pull air through the heatsink. They spin when a job runs."
+          >
+            Fans
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="own">
+      <form method="dialog"><button aria-label="Close" class="close">×</button></form>
+      <h2>Use your own model</h2>
+      <p>
+        Choose a trusted, llama.cpp-compatible GGUF text model. Run this command in the GIPYU project
+        root with your file path.
+      </p>
+      <pre id="own-command" class="code" tabindex="0"></pre>
+      <button class="light" id="copy-own">Copy command</button>
+      <p id="other"></p>
+      <p>
+        The file stays on disk. Each instance serves one model. Use Ctrl+C in its terminal to stop it.
+        The runtime requires a GPU, a compatible chat template and a recent llama-server with Unix socket
+        support.
+      </p>
+    </dialog>
+  </body>
+</html>
